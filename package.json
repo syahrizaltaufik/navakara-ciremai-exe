@@ -1,0 +1,55 @@
+{
+  "name": "navakara-ciremai",
+  "productName": "Navakara Nusantara - Edisi Ciremai",
+  "version": "1.0.0",
+  "description": "Navakara Nusantara Edisi Ciremai (desktop)",
+  "main": "main.js",
+  "author": "Navakara",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "id.navakara.ciremai",
+    "productName": "Navakara Ciremai",
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "Navakara-Ciremai-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Navakara-Ciremai-Portable.${ext}"
+    }
+  }
+}
